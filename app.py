@@ -10,7 +10,7 @@ from plots import (plot_equity_curve, plot_drawdown, plot_signal_overlay,
                    plot_monte_carlo_paths, plot_mc_histogram)
 
 # Basic Page Config
-st.set_page_config(layout="wide", page_title="Quant Dashboard")
+st.set_page_config(layout="wide", page_title="Equities Backtest Dashboard")
 
 # Initialize Session State Variables
 if "data" not in st.session_state:
@@ -30,7 +30,7 @@ if "mc_paths" not in st.session_state:
 st.sidebar.title("Configuration")
 
 # Section 1 - Data
-st.sidebar.header("Section 1 — Data")
+st.sidebar.header("Section 1: Data")
 ticker = st.sidebar.text_input("Ticker", value="SPY")
 
 today = datetime.date.today()
@@ -52,7 +52,7 @@ if st.sidebar.button("Fetch Data"):
             st.sidebar.error("Data fetch failed or returned empty.")
 
 # Section 2 - Strategy
-st.sidebar.header("Section 2 — Strategy")
+st.sidebar.header("Section 2: Strategy")
 strategy = st.sidebar.selectbox("Select Strategy", ["Mean Reversion (Z-Score)", "Momentum (EMA Crossover)"])
 
 tc = st.sidebar.number_input("Transaction Cost (%)", min_value=0.0, max_value=5.0, value=0.1, step=0.01) / 100
@@ -97,7 +97,7 @@ if run_backtest:
         st.sidebar.error("Please fetch data first.")
 
 # Section 3 - Monte Carlo
-st.sidebar.header("Section 3 — Monte Carlo")
+st.sidebar.header("Section 3:  Monte Carlo")
 if st.session_state.strategy_returns is not None:
     mc_paths = st.sidebar.slider("Number of Simulation Paths", 50, 2000, 500)
     mc_horizon = st.sidebar.slider("Projection Horizon (days)", 21, 504, 252)
@@ -117,7 +117,7 @@ else:
 st.title("Quantitative Trading Dashboard")
 
 if st.session_state.data is None:
-    st.info("👈 Please start by fetching data in the sidebar.")
+    st.info("Please start by fetching data in the sidebar.")
 else:
     # 1. Expanders for Backtest Results
     if st.session_state.strategy_returns is not None:

@@ -1,6 +1,6 @@
 This is a dashboard to test quantitative equitites trading stategies. Created as an introduction to quantitative finance and something I can continuously improve.
 
-Currently Implemented:
+CURRENTLY IMPLEMENTED:
 - Mean Reversion (Z Score)
 - Momentum (EMA Crossover)
 - Modifyable Hyperparameters
